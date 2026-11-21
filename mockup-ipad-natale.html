@@ -171,6 +171,12 @@
   .a-tx .h1 { font-size: 58px; margin-top: 12px; }
   .a-tx .dph { margin-top: 20px; max-width: 520px; }
   .a-price { display: flex; align-items: center; gap: 22px; margin-top: 26px; }
+  /* versione 1: edizione limitata, 35 pezzi */
+  .ltd { display: flex; align-items: center; gap: 12px; padding: 8px 18px 8px 10px; border-radius: 16px; background: rgba(245,194,0,.08); border: 1.5px solid rgba(245,194,0,.6); }
+  .ltd .n { min-width: 64px; height: 56px; padding: 0 8px; border-radius: 12px; background: var(--giallo); color: var(--nero); display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -0.05em; }
+  .ltd b { display: block; font-family: Poppins, sans-serif; font-weight: 800; font-size: 17px; color: #fff; line-height: 1.15; }
+  .ltd small { font-family: Caveat, cursive; font-weight: 700; font-size: 21px; color: var(--giallo); line-height: 1; }
+  .ph.white { border: 0; padding: 0; background: #FBFBFB url(foto-prodotti/essenza-neuroolfattiva-originale.jpg) center 55%/auto 96% no-repeat; box-shadow: 0 0 0 2px rgba(245,194,0,.55), 0 24px 50px rgba(0,0,0,.5); }
   .a-price .hand { font-family: Caveat, cursive; font-weight: 700; font-size: 25px; line-height: 1.1; color: rgba(255,255,255,.85); }
   .a-hint { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 10px; font-family: Caveat, cursive; font-weight: 700; font-size: 24px; color: var(--giallo); white-space: nowrap; }
   .a-hint i { font-size: 16px; animation: bob 1.6s ease-in-out infinite; }
@@ -316,12 +322,12 @@ const CHIPS_A = `<div class="chips">
 V[1] = () => `<div class="a-wrap scroll">
   <section class="a-top bg-dark snow">
     ${star(470, 118, 22)}${star(1100, 150, 16, 'd2')}${star(640, 520, 14, 'd3')}${star(1060, 470, 26, 'd2')}${star(40, 560, 14, 'd3')}
-    <div class="ph" style="border:0;padding:0;background:url(natale/essenza-natale-salotto.jpg) center/cover;box-shadow:0 0 0 2px rgba(245,194,0,.55), 0 24px 50px rgba(0,0,0,.5)"><span class="tape">creazione Beautrì</span></div>
+    <div class="ph white"><span class="tape">creazione Beautrì</span></div>
     <div class="a-tx">
-      <div class="eyebrow">Il regalo che non trovi altrove</div>
+      <div class="eyebrow">Edizione limitata di Natale</div>
       <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
       ${descrA}
-      <div class="a-price">${tag()}<span class="hand">per chi pensa sempre<br>agli altri</span></div>
+      <div class="a-price">${tag()}<div class="ltd"><span class="n">35</span><span><b>pezzi disponibili</b><small>edizione super limitata</small></span></div></div>
     </div>
     ${tree(950, 34, 150)}${tree(1060, 30, 110, 1)}${tree(16, 30, 96, 1)}
     <div class="a-hint">preferisci far scegliere a lui o lei? <i class="fa-solid fa-arrow-down"></i></div>
