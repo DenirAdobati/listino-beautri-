@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Beautrì — Mockup Regali di Natale</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* Mockup "Regali di Natale" per il tasto regalo del menu iPad: in alto l'Essenza Neuroolfattiva, sotto le Gift Card 100/150/200.
+     Tema natalizio: stelle oro, abeti verdi, neve bianca. 3 versioni da confrontare (selettore in basso). */
+  :root {
+    --nero: #0A0A0A; --giallo: #F5C200; --oro: #B48F00; --giallo-scuro: #7A5D00; --rosso: #D62F32; --sabbia: #F6F4EF; --crema: #FFFBEA;
+    --pino: #1C5E3D; --pino-2: #134A2F; --pino-3: #0E3A25; --neve: #FFFFFF;
+    --testo: #2E2E2E; --testo-2: #4A4A4A;
+    --logo: url('https://beautri.it/cdn/shop/t/2/assets/beautri-logo.png?v=120188509770860192361789545147');
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; background: var(--nero); overflow: hidden; }
+  body { font-family: Inter, -apple-system, sans-serif; color: var(--nero); -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+  #app { position: absolute; left: 50%; top: 50%; width: 1180px; height: 820px; overflow: hidden; transform-origin: center; background: #fff; }
+  .bg-dark { background-color: var(--nero); background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; color: #fff; }
+  .bg-white { background-color: #fff; background-image: linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px); background-size: 44px 44px; }
+  .scroll { overflow-y: auto; scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ---------- barra in alto (uguale al menu) ---------- */
+  .nav { position: absolute; left: 18px; right: 18px; top: 14px; height: 70px; border-radius: 18px; background: rgba(10,10,10,.94); border: 1px solid rgba(255,255,255,.08); box-shadow: 0 6px 30px rgba(0,0,0,.25); display: flex; align-items: center; gap: 12px; padding: 0 10px 0 20px; color: #fff; z-index: 20; }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 18px; letter-spacing: .03em; white-space: nowrap; }
+  .logo i { width: 26px; height: 26px; background: var(--logo) center/contain no-repeat; }
+  .tabs { display: flex; gap: 4px; margin: 0 auto; }
+  .tab { min-height: 52px; padding: 0 16px; border-radius: 12px; display: flex; align-items: center; gap: 9px; font-family: Poppins, sans-serif; font-weight: 700; font-size: 16px; color: rgba(255,255,255,.82); }
+  .tab i { font-size: 15px; color: rgba(255,255,255,.6); }
+  .navgift { position: relative; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; background: var(--giallo); color: var(--nero); box-shadow: 0 0 18px rgba(245,194,0,.3); }
+  .navgift svg { position: absolute; right: -5px; top: -6px; width: 18px; height: 18px; fill: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+  .seg { display: flex; align-items: center; gap: 8px; }
+  .seg small { font-family: Caveat, cursive; font-weight: 700; font-size: 20px; color: var(--giallo); }
+  .seg div { display: flex; background: rgba(255,255,255,.1); border-radius: 12px; padding: 4px; }
+  .seg button { min-height: 46px; min-width: 56px; padding: 0 10px; border-radius: 9px; font-family: Poppins, sans-serif; font-weight: 800; font-size: 15px; color: rgba(255,255,255,.82); text-align: center; }
+  .seg button.on { background: #fff; color: var(--nero); }
+
+  /* ---------- elementi comuni ---------- */
+  .eyebrow { font-family: Poppins, sans-serif; font-weight: 700; font-size: 15px; color: var(--giallo); letter-spacing: .02em; }
+  .eyebrow::before, .eyebrow::after { content: "★"; margin: 0 9px; font-size: .8em; }
+  .eyebrow::before { margin-left: 0; }
+  .eyebrow.ink { color: var(--pino-2); }
+  .eyebrow.ink::before, .eyebrow.ink::after { color: var(--oro); }
+  .h1 { font-family: Poppins, sans-serif; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; color: #fff; }
+  .y { color: var(--giallo); }
+  .h2 { font-family: Poppins, sans-serif; font-weight: 900; letter-spacing: -0.04em; line-height: 1.08; color: var(--nero); }
+  .hl { background: linear-gradient(transparent 60%, rgba(245,194,0,.7) 60%); padding: 0 3px; }
+  .lead { font-size: 17px; line-height: 1.55; letter-spacing: .02em; color: rgba(255,255,255,.86); }
+  .lead b { color: #fff; }
+  .lead.ink { color: var(--testo); }
+  .lead.ink b { color: var(--nero); }
+  .tape { display: inline-block; font-family: Caveat, cursive; font-weight: 700; font-size: 22px; color: var(--nero); background: var(--giallo); padding: 2px 14px 3px; transform: rotate(-3deg); box-shadow: 0 3px 8px rgba(0,0,0,.15); white-space: nowrap; }
+  .tape.green { background: var(--pino); color: #fff; }
+  .ps { font-family: Caveat, cursive; font-weight: 700; font-size: 22px; line-height: 1.2; color: var(--giallo); }
+  .sign { font-family: Caveat, cursive; font-weight: 700; font-size: 20px; color: rgba(255,255,255,.7); text-align: right; }
+
+  /* ---------- Natale: neve che scende, stelle, abeti, cumulo di neve ---------- */
+  .snow { position: relative; overflow: hidden; }
+  .snow::before, .snow::after { content: ""; position: absolute; inset: -260px 0 0; pointer-events: none; z-index: 0; }
+  .snow::before { background-image: radial-gradient(2.2px 2.2px at 20px 30px, #fff 60%, transparent 62%), radial-gradient(1.6px 1.6px at 90px 130px, rgba(255,255,255,.8) 60%, transparent 62%), radial-gradient(2.6px 2.6px at 160px 60px, #fff 60%, transparent 62%), radial-gradient(1.6px 1.6px at 210px 190px, rgba(255,255,255,.7) 60%, transparent 62%), radial-gradient(2px 2px at 120px 220px, #fff 60%, transparent 62%); background-size: 260px 260px; opacity: .5; animation: fall 16s linear infinite; }
+  .snow::after { background-image: radial-gradient(3.2px 3.2px at 50px 80px, #fff 60%, transparent 62%), radial-gradient(2.4px 2.4px at 300px 260px, rgba(255,255,255,.85) 60%, transparent 62%), radial-gradient(3px 3px at 220px 30px, #fff 60%, transparent 62%); background-size: 380px 380px; opacity: .35; animation: fall2 22s linear infinite; }
+  @keyframes fall { from { transform: translateY(0); } to { transform: translateY(260px); } }
+  @keyframes fall2 { from { transform: translateY(-120px); } to { transform: translateY(260px); } }
+  @media (prefers-reduced-motion: reduce) { .snow::before, .snow::after { animation: none; } }
+  .snow > * { position: relative; z-index: 1; }
+  .star { position: absolute; fill: var(--giallo); filter: drop-shadow(0 0 6px rgba(245,194,0,.55)); animation: tw 3.2s ease-in-out infinite; z-index: 1; }
+  .star.d2 { animation-delay: -1.1s; } .star.d3 { animation-delay: -2.2s; }
+  .star.oro { fill: var(--oro); filter: none; opacity: .55; animation: none; }
+  @keyframes tw { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
+  .tree { position: absolute; z-index: 1; }
+  .drift { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; z-index: 2; display: block; }
+
+  /* foto da inserire */
+  .ph { position: relative; flex-shrink: 0; border-radius: 24px; border: 2.5px dashed rgba(245,194,0,.65); background: rgba(255,255,255,.04); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; }
+  .ph > i { font-size: 46px; color: var(--giallo); }
+  .ph b { font-family: Poppins, sans-serif; font-weight: 800; font-size: 21px; color: #fff; }
+  .ph small { font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.4; }
+  .ph .tape { position: absolute; left: -10px; top: 18px; }
+  .ph.light { background: #fff; border-color: rgba(180,143,0,.6); }
+  .ph.light b { color: var(--nero); }
+  .ph.light small { color: var(--testo-2); }
+
+  /* descrizione da inserire */
+  /* breve descrizione dell'Essenza: una frase di supporto, la spiegazione la dà l'operatore */
+  .dph { max-width: 560px; border: 1.5px dashed rgba(245,194,0,.55); border-radius: 18px; padding: 16px 18px 14px; background: rgba(255,255,255,.03); }
+  .dph.light { border-color: rgba(180,143,0,.45); background: rgba(255,255,255,.6); padding: 12px 14px; }
+  .dph p { font-size: 19px; line-height: 1.5; letter-spacing: .01em; color: rgba(255,255,255,.9); }
+  .dph p b { color: #fff; }
+  .dph .notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .dph .notes span { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(245,194,0,.45); font-family: Poppins, sans-serif; font-weight: 700; font-size: 14px; color: #fff; }
+  .dph .notes svg { width: 13px; height: 13px; fill: var(--giallo); }
+  .dph .k { display: block; margin-top: 10px; font-family: Caveat, cursive; font-weight: 700; font-size: 21px; line-height: 1.15; color: var(--giallo); white-space: nowrap; }
+  .dph.light p { font-size: 16px; color: var(--testo); }
+  .dph.light p b { color: var(--nero); }
+  .dph.light .notes span { background: #fff; border-color: #EAD9A0; color: var(--nero); font-size: 13px; min-height: 32px; }
+  .dph.light .notes svg { fill: var(--oro); }
+  .dph.light .k { color: var(--giallo-scuro); font-size: 20px; }
+
+  /* cartellino del prezzo, come quello appeso ai regali */
+  .tag { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; background: var(--giallo); color: var(--nero); border-radius: 14px 14px 14px 14px; padding: 8px 20px 9px 34px; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(0,0,0,.3); font-family: Poppins, sans-serif; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); }
+  .tag::before { content: ""; position: absolute; left: 16px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--nero); }
+  .tag small { font-family: Caveat, cursive; font-weight: 700; font-size: 20px; line-height: 1; color: var(--giallo-scuro); }
+  .tag b { font-weight: 900; font-size: 36px; letter-spacing: -0.05em; line-height: 1; }
+  .tag b em { font-style: normal; font-size: .55em; margin-left: 3px; }
+
+  /* ---------- la Gift Card natalizia ---------- */
+  .xc { position: relative; aspect-ratio: 1.586; border-radius: 18px; overflow: hidden; color: #fff; background-color: var(--pino-2); background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 22px 22px; box-shadow: 0 2px 0 rgba(255,255,255,.08) inset, 0 20px 40px rgba(0,0,0,.25); font-family: Poppins, sans-serif; container-type: inline-size; transition: transform .2s, box-shadow .2s; }
+  .xc::before { content: ""; position: absolute; top: 0; bottom: 0; right: 22%; width: 7%; background: var(--giallo); }
+  .xc::after { content: ""; position: absolute; left: 0; right: 0; top: 58%; height: 8%; background: var(--giallo); }
+  .xc .sn { position: absolute; inset: 0; background-image: radial-gradient(1.6cqw 1.6cqw at 12% 18%, rgba(255,255,255,.9) 50%, transparent 52%), radial-gradient(1cqw 1cqw at 40% 40%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1.3cqw 1.3cqw at 58% 14%, rgba(255,255,255,.8) 50%, transparent 52%), radial-gradient(.9cqw .9cqw at 90% 30%, rgba(255,255,255,.7) 50%, transparent 52%), radial-gradient(1.2cqw 1.2cqw at 30% 86%, rgba(255,255,255,.6) 50%, transparent 52%), radial-gradient(1cqw 1cqw at 66% 88%, rgba(255,255,255,.7) 50%, transparent 52%); }
+  .xc .bow { position: absolute; right: calc(22% + 3.5%); top: 58%; transform: translate(50%, -62%); font-size: 13cqw; color: var(--giallo); z-index: 2; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+  .xc .top { position: absolute; left: 6%; top: 8%; display: flex; align-items: center; gap: 2.4cqw; font-weight: 700; font-size: 5.2cqw; letter-spacing: .03em; z-index: 2; }
+  .xc .top i { width: 7cqw; height: 7cqw; background: var(--logo) center/contain no-repeat; }
+  .xc .lbl { position: absolute; left: 6%; top: 23%; font-family: Caveat, cursive; font-weight: 700; font-size: 7.5cqw; line-height: 1; color: var(--giallo); z-index: 2; }
+  .xc .st { position: absolute; right: 6%; top: 9%; width: 8cqw; height: 8cqw; fill: var(--giallo); z-index: 2; }
+  .xc .amt { position: absolute; left: 6%; bottom: 7%; font-weight: 900; font-size: 15.5cqw; letter-spacing: -0.05em; line-height: 1; z-index: 2; text-shadow: 0 3px 12px rgba(0,0,0,.4); }
+  .xc .amt small { font-size: .5em; margin-left: 1cqw; }
+  .xc .exp { position: absolute; right: 5%; bottom: 7%; font-size: 3.6cqw; font-weight: 700; color: rgba(255,255,255,.78); z-index: 2; text-align: right; }
+  .xc.gold { background-color: var(--giallo); background-image: linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px); color: var(--nero); }
+  .xc.gold::before, .xc.gold::after { background: var(--pino); }
+  .xc.gold .bow, .xc.gold .st { color: var(--pino); fill: var(--pino); }
+  .xc.gold .lbl { color: var(--pino-2); }
+  .xc.gold .exp { color: rgba(10,10,10,.65); }
+  .xc.gold .amt { text-shadow: none; }
+  .xc.lux { background-color: #121212; box-shadow: 0 0 0 2px var(--giallo) inset, 0 20px 40px rgba(0,0,0,.3); }
+  .xc.lux .amt { color: var(--giallo); }
+
+  /* card cliccabili affiancate (versioni 1 e 2) */
+  .row3 { display: flex; justify-content: center; }
+  .pick { position: relative; display: block; border-radius: 22px; padding: 8px; transition: all .2s; }
+  .pick .xc { width: 100%; }
+  .pick.on { background: var(--crema); box-shadow: 0 0 0 3px var(--giallo) inset; }
+  .pick.on .xc { transform: translateY(-4px); }
+  .pick .ok { position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); z-index: 3; display: none; align-items: center; gap: 6px; background: var(--nero); color: var(--giallo); font-family: Poppins, sans-serif; font-weight: 800; font-size: 13px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+  .pick.on .ok { display: inline-flex; }
+
+  /* cosa si compra con la Gift Card */
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1.5px solid #ECE3C7; font-size: 14.5px; color: var(--testo); }
+  .chip i { color: var(--pino); font-size: 15px; }
+  .chip b { color: var(--nero); }
+
+  /* ================= VERSIONE 1: vetrina a scorrere ================= */
+  .a-wrap { position: absolute; inset: 0; }
+  .a-top { padding: 118px 64px 160px; display: flex; align-items: center; gap: 50px; min-height: 640px; }
+  .a-top .ph { width: 410px; height: 410px; }
+  .a-tx { flex: 1; min-width: 0; }
+  .a-tx .h1 { font-size: 58px; margin-top: 12px; }
+  .a-tx .dph { margin-top: 20px; max-width: 520px; }
+  .a-price { display: flex; align-items: center; gap: 22px; margin-top: 26px; }
+  .a-price .hand { font-family: Caveat, cursive; font-weight: 700; font-size: 25px; line-height: 1.1; color: rgba(255,255,255,.85); }
+  .a-hint { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 10px; font-family: Caveat, cursive; font-weight: 700; font-size: 24px; color: var(--giallo); white-space: nowrap; }
+  .a-hint i { font-size: 16px; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(5px); } }
+  .a-bot { position: relative; padding: 34px 60px 70px; text-align: center; }
+  .a-bot .h2 { font-size: 44px; margin-top: 10px; }
+  .a-bot .lead { max-width: 640px; margin: 12px auto 0; }
+  .a-bot .row3 { gap: 22px; margin-top: 30px; }
+  .a-bot .pick { width: 340px; }
+  /* versione 1: il cerchio resta fisso sulla 150, un po' più su, con la freccina scritta a mano "la più acquistata" */
+  .a-bot .gcbox { position: relative; display: block; width: 340px; border-radius: 22px; padding: 8px; }
+  .a-bot .gcbox .xc { width: 100%; }
+  .a-bot .gcbox.hot { background: var(--crema); box-shadow: 0 0 0 3px var(--giallo) inset; transform: translateY(-14px); }
+  .best { position: absolute; left: 50%; bottom: -58px; transform: translateX(-30%); display: flex; align-items: flex-end; gap: 4px; font-family: Caveat, cursive; font-weight: 700; font-size: 28px; line-height: 1; color: var(--rosso); white-space: nowrap; }
+  .best svg { width: 42px; height: 40px; fill: none; stroke: var(--rosso); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 8px; }
+  .a-bot .chips { margin-top: 62px; }
+
+  /* ================= VERSIONE 2: tutto in una schermata ================= */
+  .b-top { position: absolute; left: 0; right: 0; top: 0; height: 500px; padding: 108px 60px 0; display: flex; align-items: flex-start; gap: 40px; }
+  .b-top .ph { width: 310px; height: 320px; }
+  .b-tx { flex: 1; min-width: 0; padding-top: 14px; }
+  .b-tx .h1 { font-size: 50px; margin-top: 10px; }
+  .b-tx .dph { margin-top: 16px; }
+  .b-tag { width: 190px; flex-shrink: 0; padding-top: 70px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .b-tag .hand { font-family: Caveat, cursive; font-weight: 700; font-size: 22px; text-align: center; line-height: 1.1; color: rgba(255,255,255,.85); }
+  .b-bot { position: absolute; left: 0; right: 0; top: 500px; bottom: 0; padding: 4px 60px 0; }
+  .b-head { display: flex; align-items: baseline; justify-content: center; gap: 16px; }
+  .b-head .h2 { font-size: 30px; }
+  .b-head small { font-size: 15px; color: var(--testo-2); }
+  .b-head small b { color: var(--nero); }
+  .b-bot .row3 { gap: 18px; margin-top: 14px; }
+  .b-bot .pick { width: 296px; padding: 7px; }
+
+  /* ================= VERSIONE 3: menu classico sinistra/destra ================= */
+  .c-L { position: absolute; left: 0; top: 0; bottom: 0; width: 440px; padding: 108px 30px 0 34px; display: flex; flex-direction: column; }
+  .c-L .h1 { font-size: 44px; margin-top: 10px; }
+  .c-L .lead { font-size: 15.5px; line-height: 1.5; margin-top: 12px; }
+  .c-idx { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  .c-idx button { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 16px; background: #151515; border: 1px solid rgba(255,255,255,.1); }
+  .c-idx button.on { border-color: var(--giallo); box-shadow: 0 0 0 1px var(--giallo) inset; }
+  .c-idx .n { width: 40px; height: 40px; border-radius: 12px; background: var(--pino); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .c-idx .n svg { width: 20px; height: 20px; fill: var(--giallo); }
+  .c-idx .n i { color: var(--giallo); font-size: 17px; }
+  .c-idx b { display: block; font-family: Poppins, sans-serif; font-weight: 800; font-size: 16px; color: #fff; }
+  .c-idx small { font-size: 13.5px; color: rgba(255,255,255,.65); }
+  .c-idx .p { margin-left: auto; font-family: Poppins, sans-serif; font-weight: 900; font-size: 18px; color: var(--giallo); white-space: nowrap; }
+  .c-L .ps { margin-top: 16px; font-size: 20px; }
+  .c-forest { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; }
+  .c-R { position: absolute; left: 440px; right: 0; top: 0; bottom: 0; padding: 104px 34px 50px; }
+  .c-ess { display: flex; gap: 24px; padding: 20px; border-radius: 26px; background: var(--crema); border: 2px solid #F1E3A6; position: relative; overflow: hidden; }
+  .c-ess .ph { width: 250px; height: 270px; }
+  .c-ess .tx { flex: 1; min-width: 0; padding-top: 4px; }
+  .c-ess .h2 { font-size: 34px; margin-top: 8px; }
+  .c-ess .dph { margin-top: 12px; }
+  .c-ess .tag { margin-top: 16px; box-shadow: 0 8px 18px rgba(0,0,0,.15); }
+  .c-ess .tag b { font-size: 32px; }
+  .c-gc { margin-top: 30px; text-align: center; }
+  .c-gc .h2 { font-size: 32px; margin-top: 8px; }
+  .c-gc .xc { width: 420px; margin: 22px auto 0; }
+  .c-amts { display: flex; justify-content: center; gap: 12px; margin-top: 26px; }
+  .c-amts button { position: relative; width: 136px; min-height: 72px; border-radius: 18px; border: 2px solid #e6e0d0; background: #fff; display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 900; font-size: 28px; letter-spacing: -0.045em; transition: all .2s; }
+  .c-amts button.on { background: var(--pino-2); border-color: var(--pino-2); color: #fff; box-shadow: 0 12px 26px rgba(0,0,0,.2); }
+  .c-amts button.on::after { content: ""; position: absolute; left: 50%; top: -21px; transform: translateX(-50%); border: 11px solid transparent; border-bottom-color: var(--pino-2); }
+  .c-gc .chips { margin-top: 22px; }
+
+  /* selettore delle versioni del mockup */
+  .mk { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(10,10,10,.85); z-index: 30; font-family: Poppins, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .mk button { white-space: nowrap; padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 13px; color: rgba(255,255,255,.75); }
+  .mk button.on { background: #fff; color: var(--nero); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* stato del mockup */
+const S = { style: 1, amt: 150, g: 'lei' };
+const AMTS = [100, 150, 200];
+const TONE = { 100: '', 150: 'gold', 200: 'lux' };
+const TABS = [['home', 'fa-house', 'Home'], ['percorsi', 'fa-route', 'Percorsi'], ['prodotti', 'fa-pump-soap', 'Prodotti'], ['donna', 'fa-spa', 'Menu Donna'], ['uomo', 'fa-scissors', 'Menu Uomo']];
+const NOME = 'Essenza Neuroolfattiva';
+
+/* disegni di Natale */
+const STAR_PTS = '12,1 14.9,8.1 22.5,8.6 16.6,13.4 18.5,20.8 12,16.7 5.5,20.8 7.4,13.4 1.5,8.6 9.1,8.1';
+const starSvg = (cls = '') => `<svg class="${cls}" viewBox="0 0 24 24"><polygon points="${STAR_PTS}"/></svg>`;
+const star = (x, y, s, cls = '') => `<svg class="star ${cls}" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px" viewBox="0 0 24 24"><polygon points="${STAR_PTS}"/></svg>`;
+/* abete a tre piani con neve sui rami, palline oro e stella in cima */
+const tree = (x, b, h, dark) => `<svg class="tree" style="left:${x}px;bottom:${b}px;height:${h}px;width:${h * .68}px" viewBox="0 0 68 100">
+  <rect x="30" y="86" width="8" height="12" rx="2" fill="#5A3B22"/>
+  <polygon points="34,14 52,40 16,40" fill="${dark ? 'var(--pino-2)' : 'var(--pino)'}"/>
+  <polygon points="34,28 58,62 10,62" fill="${dark ? 'var(--pino-2)' : 'var(--pino)'}"/>
+  <polygon points="34,46 66,88 2,88" fill="${dark ? 'var(--pino-3)' : 'var(--pino-2)'}"/>
+  <path d="M16 40 Q25 35 34 39 Q43 35 52 40" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M10 62 Q22 56 34 61 Q46 56 58 62" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M2 88 Q18 81 34 87 Q50 81 66 88" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="26" cy="52" r="2.6" fill="#F5C200"/><circle cx="42" cy="72" r="2.8" fill="#F5C200"/><circle cx="22" cy="78" r="2.4" fill="#F5C200"/><circle cx="40" cy="34" r="2.2" fill="#F5C200"/>
+  <polygon transform="translate(22 2)" points="${STAR_PTS}" fill="#F5C200"/>
+</svg>`;
+const drift = (h = 70) => `<svg class="drift" style="height:${h}px" viewBox="0 0 1180 70" preserveAspectRatio="none"><path d="M0 46 C 110 18, 220 54, 360 32 S 610 10, 760 34 S 1030 56, 1180 26 L1180 70 L0 70Z" fill="#fff"/></svg>`;
+
+const card = (a) => `<div class="xc ${TONE[a]}"><span class="sn"></span>
+  <div class="top"><i></i>Beautrì</div><div class="lbl">Gift Card<br>di Natale</div>
+  <svg class="st" viewBox="0 0 24 24"><polygon points="${STAR_PTS}"/></svg>
+  <i class="fa-solid fa-gift bow"></i>
+  <div class="amt">${a}<small>€</small></div><div class="exp">valida<br>60 giorni</div></div>`;
+const pick = a => `<button class="pick ${S.amt === a ? 'on' : ''}" data-amt="${a}">${card(a)}<span class="ok"><i class="fa-solid fa-check"></i>${a} €</span></button>`;
+const photo = (w, cls = '') => `<div class="ph ${cls}"><span class="tape">novità di Natale</span><i class="fa-solid fa-camera"></i><b>Qui va la foto</b><small>dell'${NOME}<br>(la editiamo insieme)</small></div>`;
+const descr = (cls = '') => `<div class="dph ${cls}"><p>Un <b>abbraccio olfattivo</b> firmato Beautrì: agisce attraverso il respiro e ti regala un momento di serenità, <b>anche a casa</b>.</p>
+  <div class="notes">${['Vaniglia Nera', 'Fava Tonka', 'Fiori Nobili'].map(n => `<span>${starSvg()}${n}</span>`).join('')}</div>
+  <span class="k">perché il benessere di cute e capelli parte da una mente rilassata</span></div>`;
+const tag = () => `<div class="tag"><b>49<em>€</em></b></div>`;
+const CHIPS = `<div class="chips">
+  <span class="chip"><i class="fa-solid fa-pump-soap"></i><span><b>Tutti i prodotti</b> Beautrì, per casa</span></span>
+  <span class="chip"><i class="fa-solid fa-spa"></i><span><b>Tutti i servizi</b> del menu, in studio</span></span>
+  <span class="chip"><i class="fa-regular fa-calendar-check"></i><span>Valida <b>60 giorni</b> dall'acquisto</span></span></div>`;
+
+function nav() {
+  return `<nav class="nav"><div class="logo"><i></i>Beautrì</div><div class="tabs">
+    ${TABS.map(([k, i, n]) => `<button class="tab"><i class="fa-solid ${i}"></i>${n}</button>`).join('')}</div>
+    <button class="navgift" aria-label="Regali di Natale"><i class="fa-solid fa-gift"></i>${starSvg()}</button>
+    <div class="seg"><small>prezzi per</small><div><button class="${S.g === 'lei' ? 'on' : ''}" data-g="lei">Lei</button><button class="${S.g === 'lui' ? 'on' : ''}" data-g="lui">Lui</button></div></div></nav>`;
+}
+
+const V = {};
+
+/* 1 — Vetrina a scorrere: Essenza grande, poi scorrendo le 3 Gift Card */
+V[1] = () => `<div class="a-wrap scroll">
+  <section class="a-top bg-dark snow">
+    ${star(470, 118, 22)}${star(1100, 150, 16, 'd2')}${star(640, 520, 14, 'd3')}${star(1060, 470, 26, 'd2')}${star(40, 560, 14, 'd3')}
+    ${photo()}
+    <div class="a-tx">
+      <div class="eyebrow">La novità di questo Natale</div>
+      <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
+      ${descr()}
+      <div class="a-price">${tag()}<span class="hand">il regalo pronto<br>da mettere sotto l'albero</span></div>
+    </div>
+    ${tree(950, 34, 150)}${tree(1060, 30, 110, 1)}${tree(16, 30, 96, 1)}
+    <div class="a-hint">scorri, qui sotto ci sono le Gift Card <i class="fa-solid fa-arrow-down"></i></div>
+    ${drift(80)}
+  </section>
+  <section class="a-bot bg-white">
+    ${star(80, 40, 30, 'oro')}${star(1060, 70, 22, 'oro')}${star(150, 120, 16, 'oro')}${star(990, 20, 14, 'oro')}
+    <div class="eyebrow ink">Gift Card di Natale</div>
+    <div class="h2">Non sai cosa regalare?<br>Regala <span class="hl">Beautrì</span>.</div>
+    <p class="lead ink">Tu scegli l'importo, <b>chi la riceve sceglie come usarla</b>: tra tutti i nostri prodotti e i servizi del menu.</p>
+    <div class="row3">${AMTS.map(a => `<div class="gcbox ${a === 150 ? 'hot' : ''}">${card(a)}${a === 150 ? `<span class="best"><svg viewBox="0 0 42 40"><path d="M38 36 C 26 34, 12 26, 8 6"/><path d="M2 13 L8 5 L15 11"/></svg>la più acquistata</span>` : ''}</div>`).join('')}</div>
+    ${CHIPS}
+  </section>
+</div>`;
+
+
+/* 2 — Tutto in una schermata: Essenza nella fascia nera, Gift Card sotto sulla neve */
+V[2] = () => `
+  <section class="b-top bg-dark snow">
+    ${star(420, 104, 18)}${star(1110, 120, 16, 'd2')}${star(900, 410, 14, 'd3')}${star(20, 440, 12, 'd2')}
+    ${photo()}
+    <div class="b-tx">
+      <div class="eyebrow">La novità di questo Natale</div>
+      <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
+      ${descr()}
+    </div>
+    <div class="b-tag">${tag()}<span class="hand">pronta da mettere<br>sotto l'albero</span></div>
+    ${drift(64)}
+  </section>
+  <section class="b-bot bg-white">
+    ${tree(10, 64, 150)}${tree(1068, 64, 150)}
+    ${star(40, 10, 20, 'oro')}${star(1120, 20, 18, 'oro')}
+    <div class="b-head"><div class="h2">Oppure regala una <span class="hl">Gift Card</span></div><small>da usare in <b>prodotti e servizi</b> · valida <b>60 giorni</b></small></div>
+    <div class="row3">${AMTS.map(pick).join('')}</div>
+  </section>`;
+
+/* 3 — Menu classico: a sinistra i due regali, a destra si scorre (Essenza sopra, Gift Card sotto) */
+V[3] = () => `
+  <section class="c-L bg-dark snow">
+    ${star(360, 112, 20)}${star(300, 470, 14, 'd2')}${star(40, 520, 12, 'd3')}
+    <div class="eyebrow">Regali di Natale</div>
+    <div class="h1">Quest'anno<br>regala <span class="y">cura</span>.</div>
+    <p class="lead">Due idee pronte da mettere sotto l'albero: la nuova <b>${NOME}</b> e la <b>Gift Card Beautrì</b>.</p>
+    <div class="c-idx">
+      <button class="on" data-jump="c-ess"><span class="n">${starSvg()}</span><span><b>${NOME}</b><small>la novità di Natale</small></span><span class="p">49 €</span></button>
+      <button data-jump="c-gc"><span class="n"><i class="fa-solid fa-gift"></i></span><span><b>Gift Card</b><small>prodotti e servizi</small></span><span class="p">100 · 150 · 200 €</span></button>
+    </div>
+    <p class="ps">P.S. Non sai quale scegliere? Chiedilo a noi, ti aiutiamo.</p>
+    <div class="c-forest">${tree(10, 26, 120)}${tree(92, 22, 86, 1)}${tree(300, 22, 96, 1)}${tree(356, 26, 124)}${drift(46)}</div>
+  </section>
+  <section class="c-R bg-white scroll">
+    <div class="c-ess" id="c-ess">
+      ${star(560, 14, 22, 'oro')}${star(620, 250, 16, 'oro')}
+      ${photo(0, 'light')}
+      <div class="tx">
+        <div class="eyebrow ink">La novità di Natale</div>
+        <div class="h2">Essenza<br>Neuroolfattiva</div>
+        ${descr('light')}
+        ${tag()}
+      </div>
+    </div>
+    <div class="c-gc" id="c-gc">
+      <div class="eyebrow ink">Gift Card di Natale</div>
+      <div class="h2">Scegli l'importo <span class="hl">che preferisci</span>.</div>
+      ${card(S.amt)}
+      <div class="c-amts">${AMTS.map(a => `<button class="${S.amt === a ? 'on' : ''}" data-amt="${a}">${a} €</button>`).join('')}</div>
+      ${CHIPS}
+    </div>
+  </section>`;
+
+const app = document.getElementById('app');
+function render() {
+  const sc = app.querySelector('.scroll'); const top = sc ? sc.scrollTop : 0;
+  app.innerHTML = `${V[S.style]()}${nav()}
+    <div class="mk">${['1. Vetrina a scorrere', '2. Tutto in una schermata', '3. Menu classico'].map((n, i) => `<button class="${S.style === i + 1 ? 'on' : ''}" data-style="${i + 1}">${n}</button>`).join('')}</div>`;
+  const nsc = app.querySelector('.scroll'); if (nsc) nsc.scrollTop = top;
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.style) { S.style = +b.dataset.style; app.innerHTML = ''; return render(); }
+  if (b.dataset.amt) { S.amt = +b.dataset.amt; return render(); }
+  if (b.dataset.g) { S.g = b.dataset.g; return render(); }
+  if (b.dataset.jump) {
+    const sc = app.querySelector('.c-R'), el = document.getElementById(b.dataset.jump);
+    sc.scrollTo({ top: el.offsetTop - 104, behavior: 'smooth' });
+    app.querySelectorAll('.c-idx button').forEach(x => x.classList.toggle('on', x === b));
+  }
+});
+
+function fit() {
+  const s = Math.min(window.innerWidth / 1180, window.innerHeight / 820);
+  app.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+window.addEventListener('resize', fit);
+fit();
+render();
+</script>
+</body>
+</html>
