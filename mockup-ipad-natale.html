@@ -304,27 +304,36 @@ function nav() {
 const V = {};
 
 /* 1 — Vetrina a scorrere: Essenza grande, poi scorrendo le 3 Gift Card */
+/* testi della versione 1 (rivisti dal copywriter) */
+const descrA = `<div class="dph" style="max-width:612px"><p>Regali un <b>abbraccio olfattivo</b> firmato Beautrì: attraverso il respiro aiuta a staccare la spina e porta a casa <b>il benessere dello studio</b>.</p>
+  <div class="notes" style="gap:6px;flex-wrap:nowrap;white-space:nowrap">${[['Vaniglia Nera', 'calore'], ['Fava Tonka', 'protezione'], ['Fiori Nobili', 'leggerezza']].map(([n, w]) => `<span style="font-size:13px;padding:0 10px;gap:5px">${starSvg()}${n}<em style="font-style:normal;font-weight:600;opacity:.7">· ${w}</em></span>`).join('')}</div>
+  <span class="k">prima la mente, poi i capelli</span></div>`;
+const CHIPS_A = `<div class="chips">
+  <span class="chip"><i class="fa-solid fa-pump-soap"></i><span><b>Tutti i prodotti</b>, per casa</span></span>
+  <span class="chip"><i class="fa-solid fa-spa"></i><span><b>Tutti i servizi</b>, in studio</span></span>
+  <span class="chip"><i class="fa-regular fa-calendar-check"></i><span>Valida <b>60 giorni</b> dall'acquisto</span></span></div>`;
+
 V[1] = () => `<div class="a-wrap scroll">
   <section class="a-top bg-dark snow">
     ${star(470, 118, 22)}${star(1100, 150, 16, 'd2')}${star(640, 520, 14, 'd3')}${star(1060, 470, 26, 'd2')}${star(40, 560, 14, 'd3')}
-    <div class="ph" style="border:0;padding:0;background:url(natale/essenza-natale-salotto.jpg) center/cover;box-shadow:0 0 0 2px rgba(245,194,0,.55), 0 24px 50px rgba(0,0,0,.5)"><span class="tape">novità di Natale</span></div>
+    <div class="ph" style="border:0;padding:0;background:url(natale/essenza-natale-salotto.jpg) center/cover;box-shadow:0 0 0 2px rgba(245,194,0,.55), 0 24px 50px rgba(0,0,0,.5)"><span class="tape">creazione Beautrì</span></div>
     <div class="a-tx">
-      <div class="eyebrow">La novità di questo Natale</div>
+      <div class="eyebrow">Il regalo che non trovi altrove</div>
       <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
-      ${descr()}
-      <div class="a-price">${tag()}<span class="hand">il regalo pronto<br>da mettere sotto l'albero</span></div>
+      ${descrA}
+      <div class="a-price">${tag()}<span class="hand">per chi pensa sempre<br>agli altri</span></div>
     </div>
     ${tree(950, 34, 150)}${tree(1060, 30, 110, 1)}${tree(16, 30, 96, 1)}
-    <div class="a-hint">scorri, qui sotto ci sono le Gift Card <i class="fa-solid fa-arrow-down"></i></div>
+    <div class="a-hint">preferisci far scegliere a lui o lei? <i class="fa-solid fa-arrow-down"></i></div>
     ${drift(80)}
   </section>
   <section class="a-bot bg-white">
     ${star(80, 40, 30, 'oro')}${star(1060, 70, 22, 'oro')}${star(150, 120, 16, 'oro')}${star(990, 20, 14, 'oro')}
     <div class="eyebrow ink">Gift Card di Natale</div>
-    <div class="h2">Non sai cosa regalare?<br>Regala <span class="hl">Beautrì</span>.</div>
-    <p class="lead ink">Tu scegli l'importo, <b>chi la riceve sceglie come usarla</b>: tra tutti i nostri prodotti e i servizi del menu.</p>
+    <div class="h2">Non sai cosa regalare?<br>Regala un momento <span class="hl">Beautrì</span>.</div>
+    <p class="lead ink">Tu scegli l'importo. <b>Chi la riceve sceglie la coccola giusta per sé</b>: un prodotto da usare a casa o un servizio in studio.</p>
     <div class="row3">${AMTS.map(a => `<div class="gcbox ${a === 150 ? 'hot' : ''}">${card(a)}${a === 150 ? `<span class="best"><svg viewBox="0 0 42 40"><path d="M38 36 C 26 34, 12 26, 8 6"/><path d="M2 13 L8 5 L15 11"/></svg>la più acquistata</span>` : ''}</div>`).join('')}</div>
-    ${CHIPS}
+    ${CHIPS_A}
   </section>
 </div>`;
 
