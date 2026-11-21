@@ -354,7 +354,6 @@ V[1] = () => `<div class="a-wrap scroll">
   <section class="a-top bg-dark snow">
     ${star(470, 118, 22)}${star(1100, 150, 16, 'd2')}${star(640, 520, 14, 'd3')}${star(1060, 470, 26, 'd2')}${star(40, 560, 14, 'd3')}
     <div class="ph cut"><div style="position:absolute;left:-6px;top:4px;z-index:3"><div class="tagw"><div class="tag blk"><b>49<em>€</em></b></div></div></div>
-      ${S.lim === 'a' ? `<div class="lim-a"><span class="c"></span><svg viewBox="0 0 128 128"><defs><path id="ring" d="M64 64 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs><text textLength="292" lengthAdjust="spacing"><textPath href="#ring" textLength="292" lengthAdjust="spacing">EDIZIONE LIMITATA ★ SOLO 35 PEZZI ★</textPath></text></svg><span class="m"><b>35</b><small>pezzi</small></span></div>` : ''}
       <img class="jar" src="foto-prodotti/essenza-neuroolfattiva.png" alt="${NOME}">
       <span class="note r" style="left:-44px;top:250px;width:148px"><b>Vaniglia Nera</b><small>il cuore · calore</small></span>
       <span class="note" style="left:286px;top:206px"><b>Fava Tonka</b><small>protezione</small></span>
@@ -365,14 +364,13 @@ V[1] = () => `<div class="a-wrap scroll">
         <path d="M286 330 C 280 320, 274 312, 262 308"/><path d="M273 302 L262 308 L272 316"/>
       </svg></div>
     <div class="a-tx" style="position:relative;padding-top:40px">
+      <div class="lim-a" style="left:auto;right:6px;top:-30px"><span class="c"></span><svg viewBox="0 0 128 128"><defs><path id="ring" d="M64 64 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs><text textLength="292" lengthAdjust="spacing"><textPath href="#ring" textLength="292" lengthAdjust="spacing">EDIZIONE LIMITATA ★ SOLO 35 PEZZI ★</textPath></text></svg><span class="m"><b>35</b><small>pezzi</small></span></div>
       <div class="eyebrow">Il regalo che non trovi altrove</div>
       <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
       ${descrA}
-      ${S.lim === 'c' ? `<div class="lim-c"><span class="n">35<small>pezzi</small></span><span>Edizione limitata</span></div>` : ''}
     </div>
     ${tree(950, 34, 150)}${tree(1060, 30, 110, 1)}${tree(16, 30, 96, 1)}
     <div class="a-hint">preferisci far scegliere a lui o lei? <i class="fa-solid fa-arrow-down"></i></div>
-    ${S.lim === 'b' ? `<div class="lim-b">Edizione limitata · <b>solo 35 pezzi</b></div>` : ''}
     ${drift(80)}
   </section>
   <section class="a-bot bg-white">
@@ -444,8 +442,7 @@ const app = document.getElementById('app');
 function render() {
   const sc = app.querySelector('.scroll'); const top = sc ? sc.scrollTop : 0;
   app.innerHTML = `${V[S.style]()}${nav()}
-    <div class="mk">${['1. Vetrina a scorrere', '2. Tutto in una schermata', '3. Menu classico'].map((n, i) => `<button class="${S.style === i + 1 ? 'on' : ''}" data-style="${i + 1}">${n}</button>`).join('')}</div>
-    ${S.style === 1 ? `<div class="subsw">35 pezzi:${[['a', 'Sigillo'], ['b', 'Fascia'], ['c', 'Sotto il titolo']].map(([k, n]) => `<button class="${S.lim === k ? 'on' : ''}" data-lim="${k}">${n}</button>`).join('')}</div>` : ''}`;
+    <div class="mk">${['1. Vetrina a scorrere', '2. Tutto in una schermata', '3. Menu classico'].map((n, i) => `<button class="${S.style === i + 1 ? 'on' : ''}" data-style="${i + 1}">${n}</button>`).join('')}</div>`;
   const nsc = app.querySelector('.scroll'); if (nsc) nsc.scrollTop = top;
 }
 app.addEventListener('click', e => {
