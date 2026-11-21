@@ -185,6 +185,12 @@
   .note b { display: block; font-family: Caveat, cursive; font-weight: 700; font-size: 27px; color: var(--giallo); white-space: nowrap; }
   .note small { display: block; margin-top: 3px; font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: rgba(255,255,255,.72); text-transform: uppercase; white-space: nowrap; }
   .note.r { text-align: right; }
+  /* versione 1: bollino beige e rosso "edizione limitata, solo 35 pezzi" */
+  .ltd2 { position: absolute; right: 0; top: -14px; display: flex; align-items: center; gap: 10px; padding: 9px 18px 10px 10px; border-radius: 14px; background: #F3E6CF; border: 2px solid var(--rosso); box-shadow: 0 10px 24px rgba(0,0,0,.35), 0 0 0 4px rgba(243,230,207,.18); transform: rotate(3deg); }
+  .ltd2 .st { width: 40px; height: 40px; border-radius: 50%; background: var(--rosso); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ltd2 .st svg { width: 22px; height: 22px; fill: #F3E6CF; }
+  .ltd2 small { display: block; font-family: Caveat, cursive; font-weight: 700; font-size: 21px; line-height: 1; color: var(--rosso); }
+  .ltd2 b { display: block; font-family: Poppins, sans-serif; font-weight: 900; font-size: 21px; letter-spacing: -0.03em; line-height: 1.1; color: var(--rosso); text-transform: uppercase; }
   .ph.cut .jar, .ph.cut .note, .ph.cut svg.arr { transform: translateY(34px); }
   .ph.white { border: 0; padding: 0; background: #FBFBFB url(foto-prodotti/essenza-neuroolfattiva-originale.jpg) center 55%/auto 96% no-repeat; box-shadow: 0 0 0 2px rgba(245,194,0,.55), 0 24px 50px rgba(0,0,0,.5); }
   .a-price .hand { font-family: Caveat, cursive; font-weight: 700; font-size: 25px; line-height: 1.1; color: rgba(255,255,255,.85); }
@@ -331,7 +337,7 @@ const CHIPS_A = `<div class="chips">
 V[1] = () => `<div class="a-wrap scroll">
   <section class="a-top bg-dark snow">
     ${star(470, 118, 22)}${star(1100, 150, 16, 'd2')}${star(640, 520, 14, 'd3')}${star(1060, 470, 26, 'd2')}${star(40, 560, 14, 'd3')}
-    <div class="ph cut"><span class="tape">creazione Beautrì</span>
+    <div class="ph cut"><div style="position:absolute;left:-6px;top:4px;z-index:3">${tag()}</div>
       <img class="jar" src="foto-prodotti/essenza-neuroolfattiva.png" alt="${NOME}">
       <span class="note r" style="left:-44px;top:250px;width:148px"><b>Vaniglia Nera</b><small>il cuore · calore</small></span>
       <span class="note" style="left:286px;top:206px"><b>Fava Tonka</b><small>protezione</small></span>
@@ -342,10 +348,10 @@ V[1] = () => `<div class="a-wrap scroll">
         <path d="M286 330 C 280 320, 274 312, 262 308"/><path d="M273 302 L262 308 L272 316"/>
       </svg></div>
     <div class="a-tx" style="position:relative;padding-top:40px">
-      <div class="eyebrow">Edizione limitata di Natale</div>
+      <div class="eyebrow">Il regalo che non trovi altrove</div>
       <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
       ${descrA}
-      <div class="a-tag" style="position:absolute;right:0;top:-4px">${tag()}</div>
+      <div class="ltd2"><span class="st">${starSvg()}</span><span><small>edizione limitata</small><b>Solo 35 pezzi</b></span></div>
     </div>
     ${tree(950, 34, 150)}${tree(1060, 30, 110, 1)}${tree(16, 30, 96, 1)}
     <div class="a-hint">preferisci far scegliere a lui o lei? <i class="fa-solid fa-arrow-down"></i></div>
