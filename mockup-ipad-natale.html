@@ -176,6 +176,15 @@
   .ltd .n { min-width: 64px; height: 56px; padding: 0 8px; border-radius: 12px; background: var(--giallo); color: var(--nero); display: flex; align-items: center; justify-content: center; font-family: Poppins, sans-serif; font-weight: 900; font-size: 34px; letter-spacing: -0.05em; }
   .ltd b { display: block; font-family: Poppins, sans-serif; font-weight: 800; font-size: 17px; color: #fff; line-height: 1.15; }
   .ltd small { font-family: Caveat, cursive; font-weight: 700; font-size: 21px; color: var(--giallo); line-height: 1; }
+  /* versione 1: barattolo scontornato sul nero, con le note scritte a mano e le frecce */
+  .ph.cut { border: 0; padding: 0; overflow: visible; background: radial-gradient(circle at 50% 48%, rgba(255,226,150,.30), rgba(245,194,0,.10) 38%, transparent 66%); }
+  .ph.cut .jar { position: absolute; left: 68px; top: 10px; height: 390px; z-index: 1; filter: drop-shadow(0 0 18px rgba(255,226,150,.22)); }
+  .ph.cut .tape { left: -10px; top: 6px; z-index: 3; }
+  .ph.cut svg.arr { position: absolute; inset: 0; width: 410px; height: 410px; overflow: visible; z-index: 2; fill: none; stroke: var(--giallo); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .note { position: absolute; z-index: 2; text-align: left; line-height: 1; }
+  .note b { display: block; font-family: Caveat, cursive; font-weight: 700; font-size: 27px; color: var(--giallo); white-space: nowrap; }
+  .note small { display: block; margin-top: 3px; font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: rgba(255,255,255,.72); text-transform: uppercase; white-space: nowrap; }
+  .note.r { text-align: right; }
   .ph.white { border: 0; padding: 0; background: #FBFBFB url(foto-prodotti/essenza-neuroolfattiva-originale.jpg) center 55%/auto 96% no-repeat; box-shadow: 0 0 0 2px rgba(245,194,0,.55), 0 24px 50px rgba(0,0,0,.5); }
   .a-price .hand { font-family: Caveat, cursive; font-weight: 700; font-size: 25px; line-height: 1.1; color: rgba(255,255,255,.85); }
   .a-hint { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 10px; font-family: Caveat, cursive; font-weight: 700; font-size: 24px; color: var(--giallo); white-space: nowrap; }
@@ -312,7 +321,6 @@ const V = {};
 /* 1 — Vetrina a scorrere: Essenza grande, poi scorrendo le 3 Gift Card */
 /* testi della versione 1 (rivisti dal copywriter) */
 const descrA = `<div class="dph" style="max-width:612px"><p>Regali un <b>abbraccio olfattivo</b> firmato Beautrì: attraverso il respiro aiuta a staccare la spina e porta a casa <b>il benessere dello studio</b>.</p>
-  <div class="notes" style="gap:6px;flex-wrap:nowrap;white-space:nowrap">${[['Vaniglia Nera', 'calore'], ['Fava Tonka', 'protezione'], ['Fiori Nobili', 'leggerezza']].map(([n, w]) => `<span style="font-size:13px;padding:0 10px;gap:5px">${starSvg()}${n}<em style="font-style:normal;font-weight:600;opacity:.7">· ${w}</em></span>`).join('')}</div>
   <span class="k">prima la mente, poi i capelli</span></div>`;
 const CHIPS_A = `<div class="chips">
   <span class="chip"><i class="fa-solid fa-pump-soap"></i><span><b>Tutti i prodotti</b>, per casa</span></span>
@@ -322,7 +330,16 @@ const CHIPS_A = `<div class="chips">
 V[1] = () => `<div class="a-wrap scroll">
   <section class="a-top bg-dark snow">
     ${star(470, 118, 22)}${star(1100, 150, 16, 'd2')}${star(640, 520, 14, 'd3')}${star(1060, 470, 26, 'd2')}${star(40, 560, 14, 'd3')}
-    <div class="ph white"><span class="tape">creazione Beautrì</span></div>
+    <div class="ph cut"><span class="tape">creazione Beautrì</span>
+      <img class="jar" src="foto-prodotti/essenza-neuroolfattiva.png" alt="${NOME}">
+      <span class="note r" style="left:-44px;top:250px;width:148px"><b>Vaniglia Nera</b><small>il cuore · calore</small></span>
+      <span class="note" style="left:286px;top:206px"><b>Fava Tonka</b><small>protezione</small></span>
+      <span class="note" style="left:290px;top:318px"><b>Fiori Nobili</b><small>leggerezza</small></span>
+      <svg class="arr" viewBox="0 0 410 410">
+        <path d="M84 306 C 96 328, 122 334, 146 322"/><path d="M136 314 L147 322 L135 330"/>
+        <path d="M300 250 C 294 268, 282 276, 264 278"/><path d="M276 270 L263 278 L275 287"/>
+        <path d="M286 334 C 278 338, 272 342, 264 346"/><path d="M272 336 L263 346 L276 350"/>
+      </svg></div>
     <div class="a-tx">
       <div class="eyebrow">Edizione limitata di Natale</div>
       <div class="h1">Essenza<br><span class="y">Neuroolfattiva</span></div>
