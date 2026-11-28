@@ -1,6 +1,6 @@
 # Regali di Natale 2026: da dove ripartire
 
-Ultimo aggiornamento: 21/11/2026
+Ultimo aggiornamento: 28/11/2026
 
 ## Cos'è
 È la nuova pagina che si apre con il **tasto regalo** del menu iPad (menu.beautri.it/ipad.html). Al posto della vecchia pagina Gift Card ci saranno, in stile natalizio:
@@ -44,10 +44,32 @@ Per ora è solo un **mock-up**: non è online e il menu vero `ipad.html` non è 
 - `natale/essenza-natale.jpg` + `natale/scena-essenza.html`: la scena del salottino costruita da Claude (non usata).
 - Le note di Gemini: modifica sempre il logo, quindi per le foto ha funzionato meglio ChatGPT.
 
+## Locandine A4 per le postazioni (dal 25/11/2026)
+- File: `natale/locandine-a4.html` → `http://localhost:8090/natale/locandine-a4.html`. Sotto ogni locandina c'è il tasto «Scarica PNG per la stampa» (A4 a 300 dpi, 2480 × 3508).
+- Vanno nei portadepliant in plexiglass delle postazioni, alternate: una per l'Essenza, una per le Gift Card. Chi le legge è un cliente già in percorso, seduto durante la seduta.
+- **Locandina 1 · Essenza: APPROVATA.** Versione «Frecce (scelta)», che si apre da sola. Le altre varianti dei bottoni (Palline, Riga dorata, Ghirlanda, Riga sotto) sono solo prove scartate.
+  - In alto: logo + «Beautrì» (niente «studio tricologico»). Fascia diagonale rossa glitterata nell'angolo in alto a destra: «★ Edizione limitata ★ / solo 35 pezzi».
+  - Sopratitolo «Il tuo regalo di Natale», titolo «Essenza / Neuroolfattiva».
+  - Barattolo al centro, cartellino nero 49 € a sinistra. Note scritte a mano con frecce corte, staccate dal vetro e dalle scritte: Vaniglia Nera (il cuore · calore), Fava Tonka (protezione), Fiori Nobili (leggerezza).
+  - Testo (cambiato il 26/11): «Regalala a una persona **a te cara**… / È come darle un **abbraccio**! / Non uno qualsiasi: uno di quelli che **durano** / e **lasciano il segno**, a casa di chi ami.» Sotto, a mano: «regala calore, regala casa» (tolta e poi rimessa). 
+  - In fondo solo l'etichetta gialla grande «chiedi a noi 💛» (niente indirizzo, niente «Beautrì» sotto).
+  - **25/11 dopo la prima stampa:** ora è **nero fino a metà pagina, poi onde di neve e sotto bianco** (come la locandina 2). Il barattolo sta a cavallo: sopra nel nero, la parte bassa del vetro nel bianco. Fiori Nobili sul bianco è in oro scuro; il riquadro del testo è crema con testo scuro. Due abeti scuri come nella locandina 2, ai bordi. Nel file c'è il bottone «Tutta nera (stampata)» per rivedere la versione vecchia.
+  - Scartati dal titolare: nastro dorato, palline per le note, ghirlanda, cartellini, colonna, scala, riga sotto il barattolo. La pallina d'oro col prezzo era piaciuta, ma alla fine è tornato il cartellino nero.
+- **Locandina 2 · Gift Card: pronta per la prova di stampa.**
+  - Sopra (nero): «Gift Card di Natale», titolo «Questo Natale, / regala un momento / Beautrì.», poi «Tu scegli l'importo. / **Chi la riceve sceglie il regalo personalizzato per sé.**» (26/11: prima era «la coccola giusta»)
+  - Le tre card (100 verde, 150 oro, 200 nera) più grandi; la 150 entra un po' nel nero, le laterali stanno un po' sotto la centrale. Sulle card NON c'è più «valida … giorni».
+  - Bollino rosso piccolo «★ La più acquistata ★» sul bordo alto della 150, spostato a destra. Niente freccina a mano.
+  - Sotto (bianco pieno, senza griglia, così non si vede la riga di stacco con la neve): a mano «Potrà usarla:» + una riga con 3 voci: «su tutti i prodotti per casa · su tutti i servizi in studio · entro **60 giorni** dall'acquisto». La validità è **60 giorni**.
+- **26/11: risalvate tutte e due sulla Scrivania con i testi nuovi (versione per la stampa, 300 dpi).** Prima: **25/11: salvate sulla Scrivania** (l'Essenza è stata risalvata alle 18:15 nella versione con metà bianco) per la prova di stampa: `Beautri-Natale-Essenza-Neuroolfattiva-A4.png` e `Beautri-Natale-Gift-Card-A4.png` (2480 × 3507, A4 a 300 dpi).
+
 ## Prossimi passi (in ordine)
 1. Rifiniture finali della versione 1 dell'iPad, se il titolare ne chiede.
-2. Portare la versione 1 dentro il menu vero `ipad.html`, al posto della pagina Gift Card, e pubblicarlo **solo dopo un sì esplicito**.
+2. ~~Portare la versione 1 dentro il menu vero `ipad.html`~~ **FATTO e pubblicato il 28/11/2026**: il tasto regalo (con la stellina) apre «Regali di Natale», la vecchia pagina Gift Card (quella con «in salone») è stata tolta. Le prossime modifiche all'iPad si fanno direttamente in `ipad.html` (pagina `P.gift`, stili sotto `.xm`).
 3. Versione **mobile** del menu (`index.html`) con lo stesso stile.
-4. **Locandine A4** con lo stesso stile.
-5. **Video per il monitor** dello studio con tutti i regali.
+4. **Locandine A4**: fatte tutte e due, in prova di stampa. Sistemare quello che il titolare nota dopo averle stampate.
+5. **Video per il monitor**: fatto il 26/11/2026 e poi rivisto dopo il parere di un agente esperto di vendite e monitor. Progetto `video-beautri`, composizione `RegaliNatale` (`src/compositions/RegaliNatale.tsx`, foto in `public/natale/`). File pronto: `Beautri-Natale-Video-Monitor.mp4` sulla Scrivania (55 s, 1920×1080, gira in loop senza salti).
+   - Apertura (voluta dal titolare): «Beautrì entra nelle vostre case a Natale.»
+   - Scene: Essenza («Da regalare a chi ami», 49 €, fascia «solo 35 pezzi») · tre note · salotto «È come regalare un abbraccio» + 49 € + «solo 35 pezzi» · Gift Card con titolo e le tre card · «Potrà usarla» su fondo nero · chiusura con tutti e due.
+   - La fascia fissa in basso con l'offerta (proposta dall'agente) è stata provata e **tolta**: al titolare non piace, non rimetterla. «chiedi a noi 💛» sta nel salotto, in «Potrà usarla» e nella chiusura.
+   - Non usare «Te la prepariamo oggi» se il titolare non lo conferma.
 6. **Campagna WhatsApp**.
