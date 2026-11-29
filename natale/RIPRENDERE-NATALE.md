@@ -1,6 +1,6 @@
 # Regali di Natale 2026: da dove ripartire
 
-Ultimo aggiornamento: 28/11/2026
+Ultimo aggiornamento: 29/11/2026
 
 ## Cos'è
 È la nuova pagina che si apre con il **tasto regalo** del menu iPad (menu.beautri.it/ipad.html). Al posto della vecchia pagina Gift Card ci saranno, in stile natalizio:
@@ -65,11 +65,19 @@ Per ora è solo un **mock-up**: non è online e il menu vero `ipad.html` non è 
 ## Prossimi passi (in ordine)
 1. Rifiniture finali della versione 1 dell'iPad, se il titolare ne chiede.
 2. ~~Portare la versione 1 dentro il menu vero `ipad.html`~~ **FATTO e pubblicato il 28/11/2026**: il tasto regalo (con la stellina) apre «Regali di Natale», la vecchia pagina Gift Card (quella con «in salone») è stata tolta. Le prossime modifiche all'iPad si fanno direttamente in `ipad.html` (pagina `P.gift`, stili sotto `.xm`).
-3. Versione **mobile** del menu (`index.html`) con lo stesso stile.
+3. ~~Versione **mobile** del menu (`index.html`)~~ **FATTO e pubblicato il 29/11/2026.** Nella pagina **Novità** (Menu Donna e Uomo) c'è, per prima, la scheda nera «Regali di Natale» (sezione «le nostre idee regalo»), con due riquadri **senza prezzi**: Essenza Neuroolfattiva e Gift Card di Natale. Il tasto «Scopri i regali» apre la pagina **Regali di Natale**, impaginata come il resto del menu mobile: titolo su bianco, lettera di Daniela, scheda nera dell'Essenza (come quelle di Reset e Gioco Goloso: sigillo 35 pezzi, barattolo, le 3 note nei riquadri, 49 €) e sotto le tre Gift Card. Ci sono il tasto tondo per tornare indietro in alto e «Torna alle novità» in fondo. Il codice è in `index.html`: componenti `NataleCard` e `NataleMobile`, stili `.btxm`. Il mock-up approvato è `mockup-natale-mobile.html`.
+   - Bocciato dal titolare: la versione con la parte dell'Essenza tutta nera e quella metà bianca e metà nera («non rispecchia il resto del menu»).
 4. **Locandine A4**: fatte tutte e due, in prova di stampa. Sistemare quello che il titolare nota dopo averle stampate.
 5. **Video per il monitor**: fatto il 26/11/2026 e poi rivisto dopo il parere di un agente esperto di vendite e monitor. Progetto `video-beautri`, composizione `RegaliNatale` (`src/compositions/RegaliNatale.tsx`, foto in `public/natale/`). File pronto: `Beautri-Natale-Video-Monitor.mp4` sulla Scrivania (55 s, 1920×1080, gira in loop senza salti).
    - Apertura (voluta dal titolare): «Beautrì entra nelle vostre case a Natale.»
    - Scene: Essenza («Da regalare a chi ami», 49 €, fascia «solo 35 pezzi») · tre note · salotto «È come regalare un abbraccio» + 49 € + «solo 35 pezzi» · Gift Card con titolo e le tre card · «Potrà usarla» su fondo nero · chiusura con tutti e due.
    - La fascia fissa in basso con l'offerta (proposta dall'agente) è stata provata e **tolta**: al titolare non piace, non rimetterla. «chiedi a noi 💛» sta nel salotto, in «Potrà usarla» e nella chiusura.
    - Non usare «Te la prepariamo oggi» se il titolare non lo conferma.
-6. **Campagna WhatsApp**.
+6. **Campagna WhatsApp**: testi scritti il 28/11/2026 in `natale/campagna-whatsapp.md`. Sono 4 messaggi di martedì (1, 8, 15 e 22 dicembre): prenota l'Essenza → ne restano [X] → Essenza finita, ci sono le Gift Card → regalo dell'ultimo minuto. Sono da far approvare al titolare.
+   - **Grafiche WhatsApp** (28/11/2026, branch git `natale/grafiche-whatsapp`): file `natale/grafiche-whatsapp.html` → `http://localhost:8090/natale/grafiche-whatsapp.html`. Sono **quadrate, 1080×1080**, così su WhatsApp si vedono intere già nella chat. I testi sono grandi perché si leggano anche nell'anteprima piccola.
+     - **Impaginazione centrata, APPROVATA.** Il titolare ha bocciato la prova a due colonne copiata dalla pagina iPad: non rifarla. Le due grafiche hanno la **stessa testata**: logo + «Beautrì», sopratitolo «★ Il tuo regalo di Natale ★», titolo grande «Essenza / Neuroolfattiva» (104 px, bianco e giallo). In basso, uguale in tutte e due: «Te la teniamo da parte» + nastro giallo «rispondi a questo messaggio 💛».
+     - 1 (1/12), sistemata il 28/11 su richiesta del titolare. Al posto del sigillo tondo c'è la **fascia diagonale rossa glitterata nell'angolo in alto a destra** «★ Edizione limitata ★ / solo 35 pezzi», come nella locandina A4. Il barattolo è più grande, al centro, e le bacchette passano sotto «Neuroolfattiva». Il cartellino 49 € è più piccolo, a sinistra. In basso c'è la domanda: «Vuoi regalarla?» (oro scuro) + «Ti piace come idea regalo?» (nero) + il nastro giallo «rispondi a questo messaggio 💛».
+     - 2 (8/12): le stesse modifiche della 1 (fascia rossa nell'angolo, barattolo più grande con le bacchette sotto il titolo, cartellino 49 € piccolo, in basso «Vuoi regalarla? / Ti piace come idea regalo?» + nastro). Il barattolo sta a sinistra. A destra «Ne restano **solo**», il numero gigante giallo, «su 35 pezzi» e la barra con 35 tacche (gialle quelle rimaste). Il numero si cambia nella casella sotto l'anteprima, poi si preme «Scarica per WhatsApp» (oppure si apre la pagina con `?n=7`).
+     - Salvate sulla Scrivania: `Beautri-WhatsApp-1-Essenza.png` e `Beautri-WhatsApp-2-Ne-restano-10.png` (con 10 di prova).
+     - Non scrivere «poi sono finite» o frasi simili: il titolare non l'ha confermato.
+     - Le grafiche 3 (Essenza finita → Gift Card) e 4 (regalo dell'ultimo minuto) si fanno più avanti, in base a come vanno le vendite.
