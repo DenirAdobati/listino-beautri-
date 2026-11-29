@@ -1796,6 +1796,8 @@ function fit() {
 }
 window.addEventListener('resize', fit);
 window.addEventListener('orientationchange', () => setTimeout(fit, 200));
+/* link diretto menu.beautri.it/#regali-natale: apre subito la pagina Regali di Natale */
+if (location.hash === '#regali-natale') S.page = 'gift';
 fit(); render(true);
 </script>
 </body>

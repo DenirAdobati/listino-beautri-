@@ -10,6 +10,8 @@
           if (sessionStorage.getItem('bt-classico')) return;
           var ipad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
           if (ipad) location.replace('ipad.html' + location.hash);
+          // link diretto ai Regali di Natale (menu.beautri.it/#regali-natale): su computer apre la pagina del menu iPad
+          else if (location.hash === '#regali-natale' && Math.min(screen.width, screen.height) >= 768) location.replace('ipad.html#regali-natale');
         } catch (e) {}
       })();
     </script>
@@ -4433,7 +4435,8 @@ main.overflow-y-auto {
         const [rotation, setRotation] = useState(0);
         const [prize, setPrize] = useState(null);
         const [showModal, setShowModal] = useState(false);
-        const [view, setView] = useState(null);
+        // link diretto menu.beautri.it/#regali-natale: apre subito la pagina Regali di Natale
+        const [view, setView] = useState(() => window.location.hash === '#regali-natale' ? 'natale' : null);
  
         const prizes = [
           { name: 'Lotus', color: '#C41E3A' },
@@ -4970,13 +4973,15 @@ main.overflow-y-auto {
       // (evita un doppio render "home poi sezione" che causava il flash dell'hamburger)
       const getInitialGenderFromHash = () => {
         const hash = window.location.hash.replace('#', '');
-        if (hash === 'menu-donna') return 'donna';
+        if (hash === 'menu-donna' || hash === 'regali-natale') return 'donna';
         if (hash === 'menu-uomo') return 'uomo';
         if (hash === 'percorsi' || hash === 'prodotti') return 'percorsi';
         return null;
       };
       const getInitialSectionFromHash = () => {
-        return window.location.hash.replace('#', '') === 'prodotti' ? 'prodotti-overview' : null;
+        const hash = window.location.hash.replace('#', '');
+        if (hash === 'regali-natale') return 'novita';
+        return hash === 'prodotti' ? 'prodotti-overview' : null;
       };
 
       // --- HOME MOBILE (restyling in stile beautri.it) ---
