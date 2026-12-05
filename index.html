@@ -6,12 +6,16 @@
       (function () {
         try {
           var q = location.search;
+          // Già dentro la colonna del menu da computer (computer.html): resta qui, in stile telefono
+          if (window.self !== window.top) return;
           if (/[?&]classico/.test(q)) { sessionStorage.setItem('bt-classico', '1'); return; }
           if (sessionStorage.getItem('bt-classico')) return;
           var ipad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
           if (ipad) location.replace('ipad.html' + location.hash);
           // link diretto ai Regali di Natale (menu.beautri.it/#regali-natale): su computer apre la pagina del menu iPad
           else if (location.hash === '#regali-natale' && Math.min(screen.width, screen.height) >= 768) location.replace('ipad.html#regali-natale');
+          // Da computer (schermo largo): stesso menu del telefono, in una colonna al centro (computer.html)
+          else if (window.matchMedia('(min-width: 768px)').matches) location.replace('computer.html' + location.hash);
         } catch (e) {}
       })();
     </script>
@@ -1349,6 +1353,8 @@ main.overflow-y-auto {
       // (media query già usata dal resto del sito); da 768px in su, la presenza
       // di touch points indica un iPad/tablet anche se lo user-agent si spaccia per desktop.
       const getDeviceFormFactor = () => {
+        // Menu aperto da computer dentro computer.html (colonna stretta): resta "desktop" nelle statistiche
+        if (window.self !== window.top) return 'desktop';
         const isPhoneWidth = window.matchMedia('(max-width: 767px)').matches;
         if (isPhoneWidth) return 'phone';
         const hasTouch = (navigator.maxTouchPoints || 0) > 0;
